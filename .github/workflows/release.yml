@@ -1,0 +1,58 @@
+name: Release Cinder
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify and package Cinder
+        run: |
+          npx tsc --noEmit
+          python3 -m py_compile main.py
+          npm run package
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          NOTES=$(cat <<'EOF'
+          Root-free living-room console home for SteamOS, Bazzite, and Steam Deck by Burnfold.
+
+          ## Install with Decky Loader
+          - **Install from URL:** Decky Settings -> Developer -> Install Plugin from URL -> `https://github.com/Burnfold/cinder/releases/latest/download/cinder.zip`
+          - **Install from ZIP:** Download `cinder.zip` below, then choose Decky Settings -> Developer -> Install Plugin from ZIP.
+          EOF
+          )
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" cinder.zip --clobber
+          else
+            gh release create "$TAG" cinder.zip \
+              --title "Cinder $TAG" \
+              --notes "$NOTES" \
+              --latest
+          fi

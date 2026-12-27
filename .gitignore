@@ -1,0 +1,18 @@
+# Local agent & workspace notes (private)
+AGENTS.md
+
+# Dependencies & build output
+node_modules/
+dist/
+*.zip
+
+# Python & OS junk
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.env
+.env.*

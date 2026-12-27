@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Cinder">
+  <g transform="translate(233 256)">
+    <path id="c-upper" d="M 121.14 -107.56 A 162 162 0 0 0 -141.97 78.04 L -87.35 28.86 A 92 92 0 0 1 65.96 -64.14 Q 72.5 -56.64 80.38 -62.8 L 119.78 -93.58 Q 127.66 -99.74 121.14 -107.56 Z" fill="#F5F2EB"/>
+    <path id="c-lower" d="M -135.12 89.37 A 162 162 0 0 0 121.14 107.56 Q 127.66 99.74 119.78 93.58 L 80.38 62.8 Q 72.5 56.64 65.96 64.14 A 92 92 0 0 1 -82.06 41.59 L -135.12 89.37 Z" fill="#F5F2EB"/>
+    <circle id="ember-dot" cx="128" cy="0" r="39" fill="#E05A2B"/>
+  </g>
+</svg>

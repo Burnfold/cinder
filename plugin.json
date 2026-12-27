@@ -1,0 +1,11 @@
+{
+  "name": "Cinder",
+  "author": "Burnfold",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["home", "library", "theme"],
+    "description": "A calm living-room console home for SteamOS, Bazzite, and Steam Deck.",
+    "image": "https://raw.githubusercontent.com/burnfold/cinder/main/assets/brand/cinder-icon-512.png"
+  }
+}

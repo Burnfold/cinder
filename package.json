@@ -1,0 +1,39 @@
+{
+  "name": "cinder",
+  "version": "1.0.0",
+  "description": "Living-room console home for SteamOS by Burnfold.",
+  "author": "Burnfold <support@burnfold.com> (https://burnfold.com)",
+  "license": "MIT",
+  "homepage": "https://burnfold.com/steam/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/burnfold/cinder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/burnfold/cinder/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "package": "npm run build && python3 scripts/package-release.py"
+  },
+  "dependencies": {
+    "@decky/api": "^1.1.2",
+    "tslib": "^2.8.0"
+  },
+  "devDependencies": {
+    "@decky/rollup": "^1.0.2",
+    "@decky/ui": "^4.8.1",
+    "@types/react": "18.3.3",
+    "rollup": "^4.24.0",
+    "typescript": "^5.6.3"
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "ignoreMissing": [
+        "react",
+        "react-dom"
+      ]
+    }
+  }
+}
